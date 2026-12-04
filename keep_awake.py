@@ -16,7 +16,7 @@ def wake_up_app(driver, url):
     try:
         print(f"--- 巡回中: {url} ---")
         driver.get(url)
-        time.sleep(5)
+        time.sleep(15)
         
         buttons = driver.find_elements(By.XPATH, "//button[contains(text(), 'Yes, get this app back up!')]")
         if buttons:
