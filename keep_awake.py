@@ -22,7 +22,7 @@ def wake_up_app(driver, url):
         if buttons:
             buttons[0].click()
             print(f"👉 スリープ状態を検知しました。起こすためのボタンをクリックしました！")
-            time.sleep(10)
+            time.sleep(20)
         else:
             print(f"✅ アプリは既に起動しています（スリープしていません）。")
             
