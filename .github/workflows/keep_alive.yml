@@ -2,8 +2,8 @@ name: Keep Streamlit Awake
 
 on:
   schedule:
-    # 6時間ごとの23分にこの自動化処理をトリガーします
-    - cron: '23 */6 * * *'
+    # 1時間ごとの23分にこの自動化処理をトリガーします
+    - cron: '23 */1 * * *'
   workflow_dispatch:      # 手動実行ボタン
 
 jobs:
