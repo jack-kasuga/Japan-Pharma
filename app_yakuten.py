@@ -105,9 +105,11 @@ st.markdown(
         color: #333333;
     }
 
-    /* === 8. カスタムHTMLテーブル === */
+    /* === 8. カスタムHTMLテーブル（常に画面下いっぱいまで高さを確保） === */
     .table-container {
         width: 100% !important;
+        height: calc(100vh - 215px) !important;
+        min-height: calc(100vh - 215px) !important;
         max-height: calc(100vh - 215px) !important;
         overflow-y: auto !important;
         overflow-x: auto !important;
@@ -195,14 +197,13 @@ st.markdown(
         box-shadow: 0 3px 6px rgba(3, 102, 214, 0.25);
     }
 
-    /* 吹き出し本体（横スクロールバー禁止・オートハイト） */
+    /* 吹き出し本体（上端揃え・横スクロールバー禁止・オートハイト） */
     .popup-content { 
         visibility: hidden; 
         opacity: 0;
         position: absolute;
         z-index: 9999 !important; 
-        top: 50%;
-        transform: translateY(-50%);
+        top: -4px;
         right: calc(100% + 12px);
         width: 520px; 
         max-width: 50vw;
@@ -228,7 +229,7 @@ st.markdown(
     .popup-content::after { 
         content: ""; 
         position: absolute; 
-        top: 50%; 
+        top: 16px; 
         left: 100%; 
         margin-top: -6px;
         border-width: 6px; 
@@ -638,3 +639,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+```[cite: 18]
