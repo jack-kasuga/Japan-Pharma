@@ -105,7 +105,7 @@ st.markdown(
         color: #333333;
     }
 
-    /* === 8. カスタムHTMLテーブル（横スクロールバーの見切れ防止＆視認性向上） === */
+    /* === 8. カスタムHTMLテーブル === */
     .table-container {
         width: 100% !important;
         height: calc(100vh - 235px) !important;
@@ -118,7 +118,7 @@ st.markdown(
         background-color: white;
     }
 
-    /* スクロールバーの視認性向上（Chrome / Edge / Safari対応） */
+    /* スクロールバーの視認性向上 */
     .table-container::-webkit-scrollbar {
         height: 14px !important;
         width: 12px !important;
@@ -138,7 +138,7 @@ st.markdown(
     }
 
     .custom-table {
-        border-collapse: separate !important; /* sticky固定時の罫線消失を防ぐためseparateを指定 */
+        border-collapse: separate !important;
         border-spacing: 0 !important;
         table-layout: fixed !important;
         width: max-content !important;
@@ -188,12 +188,12 @@ st.markdown(
         background-color: #ffffff !important;
     }
 
-    /* 2列目：カタカナ行（幅 100px, left: 50px） */
+    /* 2列目：カタカナ行（幅 75px, left: 50px） */
     .col-kana { 
         text-align: center !important; 
-        width: 100px !important; 
-        min-width: 100px !important; 
-        max-width: 100px !important;
+        width: 75px !important; 
+        min-width: 75px !important; 
+        max-width: 75px !important;
         position: sticky !important;
         left: 50px !important;
         z-index: 2 !important;
@@ -202,35 +202,36 @@ st.markdown(
         background-color: #ffffff !important;
     }
 
-    /* 3列目：品目名（幅 850px, left: 150px） */
+    /* 3列目：品目名（幅 420px, left: 125px, 長い品目名は自動折り返し） */
     .col-name { 
         text-align: left !important; 
-        width: 850px !important; 
-        min-width: 850px !important;
-        max-width: 850px !important;
-        overflow: hidden !important; 
-        text-overflow: ellipsis !important;
+        width: 420px !important; 
+        min-width: 420px !important;
+        max-width: 420px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        line-height: 1.35 !important;
         position: sticky !important;
-        left: 150px !important;
+        left: 125px !important;
         z-index: 2 !important;
-        box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.15) !important; /* 固定列の右端に境界の影 */
+        box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.15) !important;
     }
     td.col-name {
         background-color: #ffffff !important;
     }
 
-    /* 左上3マスのヘッダーは縦・横どちらのスクロールでも最前面に表示 */
+    /* 左上3マスのヘッダーは最前面に固定 */
     th.col-idx, th.col-kana, th.col-name {
         z-index: 4 !important;
         background-color: #f0f2f6 !important;
     }
 
-    /* 4列目以降（スクロールする改正列） */
+    /* 4列目以降（改正列） */
     .col-rev { 
         text-align: center !important; 
-        width: 90px !important; 
-        min-width: 90px !important;
-        max-width: 90px !important;
+        width: 88px !important; 
+        min-width: 88px !important;
+        max-width: 88px !important;
         z-index: 1;
     }
 
@@ -274,7 +275,7 @@ st.markdown(
         z-index: 9999 !important; 
         top: -4px;
         right: calc(100% + 12px);
-        width: 520px; 
+        width: 500px; 
         max-width: 50vw;
         height: auto !important;
         max-height: 75vh !important;
@@ -508,13 +509,13 @@ def generate_html_table(df):
             col_widths.append(50)
             col_classes.append('col-idx')
         elif col == 'カタカナ行':
-            col_widths.append(100)
+            col_widths.append(75)
             col_classes.append('col-kana')
         elif col == '品目名':
-            col_widths.append(850)
+            col_widths.append(420)
             col_classes.append('col-name')
         else:
-            col_widths.append(90)
+            col_widths.append(88)
             col_classes.append('col-rev')
 
     # <colgroup> で厳密に各列の幅を固定
