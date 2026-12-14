@@ -138,51 +138,100 @@ st.markdown(
     }
 
     .custom-table {
-        border-collapse: collapse;
+        border-collapse: separate !important; /* sticky固定時の罫線消失を防ぐためseparateを指定 */
+        border-spacing: 0 !important;
         table-layout: fixed !important;
-        width: max-content !important; /* コンテナ全体への自動引き伸ばしを防止 */
+        width: max-content !important;
         background-color: white;
         font-size: 14px;
         font-family: sans-serif;
     }
     
-    /* ヘッダー固定 */
+    /* 全ヘッダーの上部固定 */
     .custom-table th {
         position: sticky !important;
         top: 0 !important;
-        z-index: 2 !important;
+        z-index: 3 !important;
         background-color: #f0f2f6;
         color: #31333F;
         font-weight: 600;
         text-align: center;
         line-height: 1.25 !important;
-        box-shadow: inset 0 -1px 0 #dcdfe6;
+        border-right: 1px solid #dcdfe6;
+        border-bottom: 1px solid #dcdfe6;
     }
     
     .custom-table th, .custom-table td {
-        border: 1px solid #e6e9ef;
         padding: 6px 8px;
         vertical-align: middle;
         white-space: nowrap !important;
         overflow: visible !important;
     }
+
+    .custom-table td {
+        border-right: 1px solid #e6e9ef;
+        border-bottom: 1px solid #e6e9ef;
+    }
     
-    /* 各列のクラス定義 */
-    .col-idx { text-align: center !important; width: 50px !important; min-width: 50px !important; max-width: 50px !important; }
-    .col-kana { text-align: center !important; width: 100px !important; min-width: 100px !important; max-width: 100px !important; }
+    /* === 左3列の固定（フリーズ）設定 === */
+    /* 1列目：項番（幅 50px, left: 0px） */
+    .col-idx { 
+        text-align: center !important; 
+        width: 50px !important; 
+        min-width: 50px !important; 
+        max-width: 50px !important;
+        position: sticky !important;
+        left: 0px !important;
+        z-index: 2 !important;
+    }
+    td.col-idx {
+        background-color: #ffffff !important;
+    }
+
+    /* 2列目：カタカナ行（幅 100px, left: 50px） */
+    .col-kana { 
+        text-align: center !important; 
+        width: 100px !important; 
+        min-width: 100px !important; 
+        max-width: 100px !important;
+        position: sticky !important;
+        left: 50px !important;
+        z-index: 2 !important;
+    }
+    td.col-kana {
+        background-color: #ffffff !important;
+    }
+
+    /* 3列目：品目名（幅 850px, left: 150px） */
     .col-name { 
         text-align: left !important; 
         width: 850px !important; 
         min-width: 850px !important;
         max-width: 850px !important;
         overflow: hidden !important; 
-        text-overflow: ellipsis !important; 
+        text-overflow: ellipsis !important;
+        position: sticky !important;
+        left: 150px !important;
+        z-index: 2 !important;
+        box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.15) !important; /* 固定列の右端に境界の影 */
     }
+    td.col-name {
+        background-color: #ffffff !important;
+    }
+
+    /* 左上3マスのヘッダーは縦・横どちらのスクロールでも最前面に表示 */
+    th.col-idx, th.col-kana, th.col-name {
+        z-index: 4 !important;
+        background-color: #f0f2f6 !important;
+    }
+
+    /* 4列目以降（スクロールする改正列） */
     .col-rev { 
         text-align: center !important; 
         width: 90px !important; 
         min-width: 90px !important;
         max-width: 90px !important;
+        z-index: 1;
     }
 
     /* === 9. ポップアップ（点線なし・すっきりバッジ） === */
