@@ -79,9 +79,10 @@ header[data-testid="stHeader"] {
     border-color: #adb5bd !important;
 }
 
-/* 4. レスポンシブテーブル */
+/* 4. レスポンシブテーブル（常に画面下いっぱいまで高さを確保） */
 .custom-table-container { 
     height: calc(100vh - 250px) !important; 
+    min-height: calc(100vh - 250px) !important;
     max-height: calc(100vh - 250px) !important; 
     overflow-y: auto !important; 
     overflow-x: auto !important; 
@@ -92,6 +93,26 @@ header[data-testid="stHeader"] {
     box-shadow: 0 2px 6px rgba(0,0,0,0.04); 
     background-color: #ffffff; 
 }
+
+/* スクロールバーの視認性向上 */
+.custom-table-container::-webkit-scrollbar {
+    height: 14px !important;
+    width: 12px !important;
+}
+.custom-table-container::-webkit-scrollbar-track {
+    background: #f1f3f5 !important;
+    border-top: 1px solid #d0d7de;
+    border-radius: 0 0 6px 6px;
+}
+.custom-table-container::-webkit-scrollbar-thumb {
+    background-color: #8c959f !important;
+    border-radius: 7px !important;
+    border: 3px solid #f1f3f5 !important;
+}
+.custom-table-container::-webkit-scrollbar-thumb:hover {
+    background-color: #57606a !important;
+}
+
 .custom-table { 
     width: 100%; 
     border-collapse: collapse; 
@@ -142,7 +163,7 @@ header[data-testid="stHeader"] {
     font-size: 14px;
 }
 
-/* 6. ホバー＆クリックで開く吹き出し（右横展開） */
+/* 6. ホバー＆クリックで開く吹き出し（左横展開に変更し、右端見切れを防止） */
 .popup-container { 
     position: relative; 
     display: inline-block; 
@@ -165,40 +186,45 @@ header[data-testid="stHeader"] {
     background-color: #b6e3ff;
 }
 
-/* 吹き出し本体（右横展開） */
+/* 吹き出し本体（左横展開・上端揃え・オートハイト） */
 .popup-content { 
     visibility: hidden; 
     opacity: 0;
     position: absolute;
     z-index: 9999 !important; 
-    top: 50%;
-    transform: translateY(-50%);
-    left: calc(100% + 12px); 
-    width: 480px; 
-    max-width: 50vw;
-    max-height: 260px;
-    overflow-y: auto;
+    top: -4px;
+    right: calc(100% + 12px); 
+    width: 520px; 
+    max-width: 55vw;
+    height: auto !important;
+    max-height: 75vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
     background-color: #ffffff; 
     color: #24292f; 
     text-align: left; 
     border-radius: 8px; 
-    padding: 10px 14px; 
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); 
+    padding: 12px 16px; 
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); 
     border: 1px solid #0969da; 
     transition: opacity 0.2s ease, visibility 0.2s ease; 
-    white-space: normal; 
+    white-space: normal !important; 
+    word-break: break-word !important;
     font-weight: normal; 
-    line-height: 1.45; 
+    line-height: 1.5; 
+    font-size: 13px;
 }
+/* 吹き出しの矢印（右向き） */
 .popup-content::after { 
     content: ""; 
     position: absolute; 
-    top: 50%; 
-    right: 100%; 
+    top: 16px; 
+    left: 100%; 
     margin-top: -6px;
     border-width: 6px; 
     border-style: solid; 
-    border-color: transparent #0969da transparent transparent; 
+    border-color: transparent transparent transparent #0969da; 
 }
 
 .popup-container:hover .popup-content,
@@ -210,8 +236,8 @@ header[data-testid="stHeader"] {
 }
 
 .popup-detail-row {
-    margin-bottom: 6px;
-    padding-bottom: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
     border-bottom: 1px dashed #e1e4e8;
 }
 .popup-detail-row:last-child {
@@ -283,7 +309,7 @@ def load_kana_bounds():
         return cat_bounds
     return {"化学薬品等": build(idx_chem), "生薬等": build(idx_bio)}
 
-# 変更項目の【】を安全に分割・抽出する堅牢な関数（無限ループ・バックトラック回避版）
+# 変更項目の【】を安全に分割・抽出する堅牢な関数
 def format_change_item(text):
     if not text or text.strip() in ['ー', '-', '']:
         return '<span style="color: #8c959f;">ー</span>'
@@ -295,11 +321,9 @@ def format_change_item(text):
         detailed_items = []
         plain_labels = []
 
-        # 【...】の部分を安全に切り分ける
         pattern = re.compile(r'([^,、\s【]+)?\s*【(.*?)】')
         last_end = 0
         for m in pattern.finditer(text):
-            # 【】の前のテキストを処理
             pre = text[last_end:m.start()].strip(' ,、')
             if pre:
                 for p in re.split(r'[,、]', pre):
@@ -316,7 +340,6 @@ def format_change_item(text):
                 detailed_items.append(('詳細', detail))
             last_end = m.end()
 
-        # 【】の後の残りテキストを処理
         post = text[last_end:].strip(' ,、')
         if post:
             for p in re.split(r'[,、]', post):
@@ -415,7 +438,6 @@ if sel_kana != "全件表示":
 
 # 行非表示フィルタの適用
 if remove_chem: 
-    # 「化学名」単体（完全一致）のみを除外
     df_filtered = df_filtered[~((df_filtered['カテゴリー'] == '化学薬品等') & (df_filtered['変更項目'].str.strip() == '化学名'))]
 if remove_seijo: 
     df_filtered = df_filtered[~((df_filtered['カテゴリー'] == '生薬等') & (df_filtered['変更項目'].str.contains('生薬の性状', na=False)))]
