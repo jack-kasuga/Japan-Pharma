@@ -105,18 +105,38 @@ st.markdown(
         color: #333333;
     }
 
-    /* === 8. カスタムHTMLテーブル（常に画面下いっぱいまで高さを確保） === */
+    /* === 8. カスタムHTMLテーブル（横スクロールバーの見切れ防止＆視認性向上） === */
     .table-container {
         width: 100% !important;
-        height: calc(100vh - 215px) !important;
-        min-height: calc(100vh - 215px) !important;
-        max-height: calc(100vh - 215px) !important;
+        height: calc(100vh - 235px) !important;
+        min-height: calc(100vh - 235px) !important;
+        max-height: calc(100vh - 235px) !important;
         overflow-y: auto !important;
         overflow-x: auto !important;
         margin-top: 4px;
-        border: 1px solid #e6e9ef;
+        border: 1px solid #d0d7de;
         background-color: white;
     }
+
+    /* スクロールバーの視認性向上（Chrome / Edge / Safari対応） */
+    .table-container::-webkit-scrollbar {
+        height: 14px !important;
+        width: 12px !important;
+    }
+    .table-container::-webkit-scrollbar-track {
+        background: #f1f3f5 !important;
+        border-top: 1px solid #d0d7de;
+        border-radius: 0 0 6px 6px;
+    }
+    .table-container::-webkit-scrollbar-thumb {
+        background-color: #8c959f !important;
+        border-radius: 7px !important;
+        border: 3px solid #f1f3f5 !important;
+    }
+    .table-container::-webkit-scrollbar-thumb:hover {
+        background-color: #57606a !important;
+    }
+
     .custom-table {
         border-collapse: collapse;
         table-layout: fixed !important;
